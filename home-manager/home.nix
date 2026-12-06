@@ -34,6 +34,7 @@
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
+    pkgs.git
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -73,4 +74,21 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "kitta65";
+      user.email = "26474260+kitta65@users.noreply.github.com";
+    };
+    ignores = [
+      # OS generated files
+      ".DS_Store"
+      "Thumbs.db"
+      # python
+      ".venv/"
+      # My own files
+      "*.kitta65*"
+    ];
+  };
 }
