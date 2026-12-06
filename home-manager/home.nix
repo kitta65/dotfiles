@@ -34,7 +34,6 @@
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
-    pkgs.git
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -89,6 +88,24 @@
       ".venv/"
       # My own files
       "*.kitta65*"
+    ];
+  };
+
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    plugins = with pkgs.vimPlugins; [
+      {
+        plugin = mini-nvim;
+        config = ''
+          -- Text editing
+          require("mini.icons").setup()
+          -- General workflow
+          require("mini.basics").setup()
+          -- Appearance
+          require("mini.statusline").setup()
+        '';
+      }
     ];
   };
 }
