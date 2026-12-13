@@ -48,6 +48,7 @@ git submodule update --init
 if [[ "$(uname)" == Darwin ]]; then
   vscode_user_config_dir="$HOME/Library/Application Support/Code/User"
   rm -rf "$vscode_user_config_dir"
+  mkdir -p "$(dirname "$vscode_user_config_dir")"
   ln -s "$(pwd)/vscode" "$vscode_user_config_dir"
 fi
 
