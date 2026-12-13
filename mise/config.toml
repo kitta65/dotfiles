@@ -1,0 +1,20 @@
+[bootstrap.mise_shell_activate]
+zsh = true
+
+[bootstrap.packages]
+# required for neovim to work in WSL
+# see https://askubuntu.com/questions/1486871/how-can-i-copy-and-paste-outside-of-neovim
+"apt:xclip" = "latest"
+
+[tools]
+node = "26"
+tmux = "latest"
+neovim = "0.11.7"
+
+[tasks.bootstrap]
+run = "echo 'mise bootstrap finished!'"
+
+[dotfiles]
+"~/.config/git/ignore" = { source = "git/ignore", mode = "symlink" }
+"~/.tmux.conf" = { source = ".tmux.conf", mode = "symlink" }
+"~/.config/nvim" = { source = "astronvim", mode = "symlink" }

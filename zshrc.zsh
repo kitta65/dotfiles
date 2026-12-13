@@ -93,3 +93,7 @@ alias yyyymmdd='date "+%Y%m%d"'
 if [ -x "$(command -v colordiff)" ]; then
   alias diff='colordiff'
 fi
+
+# mise
+# shellcheck source=/dev/null
+source <(mise completion zsh)
