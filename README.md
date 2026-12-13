@@ -11,5 +11,5 @@ My precious dotfiles.
 ```
 git clone https://github.com/kitta65/dotfiles.git
 cd dotfiles
-./init.sh
+./init.zsh
 ```

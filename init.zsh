@@ -2,22 +2,23 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-dotfile_comment='# Added by dotfiles/init.sh'
+dotfile_comment='# Added by dotfiles/init.zsh'
 
 function initialize_file() {
   touch "$1" # create file if not exists
 
   if [[ "$(uname)" == Darwin ]]; then
-    gsed --in-place "\%${dotfile_comment}%d" "$1"
+    # BSD sed requires the backup suffix as a separate argument.
+    sed -i '' "\%${dotfile_comment}%d" "$1"
   else
-    sed --in-place "\%${dotfile_comment}%d" "$1"
+    sed -i "\%${dotfile_comment}%d" "$1"
   fi
 }
 
 # ----- mise -----
 # install (if not exists)
 if command -v mise >/dev/null 2>&1; then
-  echo 'mise is already installed!'
+  mise_bin="$(command -v mise)"
 else
   # see https://mise.jdx.dev/installing-mise.html#verify-the-install-script
   gpg --keyserver hkps://keys.openpgp.org --recv-keys 24853EC9F655CE80B48E6C3A8B81C9D17413A06D
@@ -26,6 +27,7 @@ else
   sh ./install.sh
   # cleanup
   rm ./install.sh.sig ./install.sh
+  mise_bin="${HOME}/.local/bin/mise"
 fi
 
 # make symlink
@@ -33,7 +35,7 @@ rm -rf "$HOME/.config/mise"
 ln -s "$(pwd)/mise" "$HOME/.config/mise"
 
 # bootstrap
-mise bootstrap --yes
+"$mise_bin" bootstrap --yes
 
 # ----- zsh -----
 initialize_file "$HOME/.zshrc"
@@ -46,6 +48,7 @@ git submodule update --init
 if [[ "$(uname)" == Darwin ]]; then
   vscode_user_config_dir="$HOME/Library/Application Support/Code/User"
   rm -rf "$vscode_user_config_dir"
+  mkdir -p "$(dirname "$vscode_user_config_dir")"
   ln -s "$(pwd)/vscode" "$vscode_user_config_dir"
 fi
 
