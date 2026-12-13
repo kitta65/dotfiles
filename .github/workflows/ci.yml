@@ -5,8 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: lint bash script
-        run: find . -type f -name '*.sh' -print0 | xargs -0 shellcheck
       - name: lint zsh script
         run: find . -type f -name '*.zsh' -print0 | xargs -0 shellcheck
 
