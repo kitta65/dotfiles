@@ -14,7 +14,28 @@ neovim = "0.11.7"
 bat = "latest"
 eza = "latest"
 
+[tasks.wsl-config]
+description = "Apply WSL distro and Windows-side config"
+# Global config_root is $HOME, so run from the mise config directory.
+dir = "{{ env.HOME }}/.config/mise"
+skip_if = '[ -z "${WSL_DISTRO_NAME:-}" ]'
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -w /etc/wsl.conf ]]; then
+  cp wsl/wsl.conf /etc/wsl.conf
+else
+  echo "Skip replacing /etc/wsl.conf because you do not have write permission."
+fi
+
+# See https://superuser.com/questions/1271205/how-to-get-the-host-user-home-directory-in-wsl-bash
+win_home="$(wslpath "$(wslvar USERPROFILE)")"
+cp wsl/.wslconfig "$win_home/.wslconfig"
+'''
+
 [tasks.bootstrap]
+depends = ["wsl-config"]
 run = "echo 'mise bootstrap finished!'"
 
 [dotfiles]
