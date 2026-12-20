@@ -11,8 +11,9 @@ export WORDCHARS=${WORDCHARS/\//}
 
 # pure
 if ! [[ -d ~/.zsh/pure ]]; then
-  git clone https://github.com/sindresorhus/pure.git "$HOME/.zsh/pure"
-  git -C "$HOME/.zsh/pure" checkout --detach d88d3653f578f8223b6ab28ce23b90440af87a88 # v1.28.5
+  git clone https://github.com/sindresorhus/pure.git "$HOME/.zsh/pure" &&
+    git -C "$HOME/.zsh/pure" checkout --detach d88d3653f578f8223b6ab28ce23b90440af87a88 || # v1.28.5
+    rm -rf "$HOME/.zsh/pure"
 fi
 fpath+=("$HOME/.zsh/pure")
 autoload -U promptinit
@@ -24,8 +25,9 @@ zstyle :prompt:pure:prompt:success color green
 
 # zsh-autosuggestions
 if ! [[ -d ~/.zsh/zsh-autosuggestions ]]; then
-  git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
-  git -C "$HOME/.zsh/zsh-autosuggestions" checkout --detach e52ee8ca55bcc56a17c828767a3f98f22a68d4eb # v0.7.1
+  git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions &&
+    git -C "$HOME/.zsh/zsh-autosuggestions" checkout --detach e52ee8ca55bcc56a17c828767a3f98f22a68d4eb || # v0.7.1
+    rm -rf "$HOME/.zsh/zsh-autosuggestions"
 fi
 source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
