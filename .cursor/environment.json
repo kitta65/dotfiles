@@ -1,5 +1,5 @@
 {
-  "baseInstall": "[ ! -d '/agent/repos/dotfiles' ] || cd '/agent/repos/dotfiles' || exit $?\nbash .cursor/base-install.sh",
-  "install": "[ ! -d '/agent/repos/dotfiles' ] || cd '/agent/repos/dotfiles' || exit $?\nbash .cursor/install.sh",
+  "baseInstall": "bash .cursor/base-install.sh",
+  "install": "bash .cursor/install.sh",
   "start": ""
 }
