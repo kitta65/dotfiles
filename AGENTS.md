@@ -1,5 +1,5 @@
 # Cloud Agent
 
-Cloud 環境のデフォルトシェルは zsh ではない。エージェントのコマンドは bash で動く。
+The default shell in the Cloud environment is not zsh. Agent commands run in bash.
 
-`./init.zsh` と mise の bootstrap は zsh に activation を入れる。そのため、bash では mise が入れたツールが見つからないことがある。確認するときは `mise exec --` を使う。zsh の環境で確認するときは `zsh -lc` を使う。
+`./init.zsh` and mise bootstrap install activation into zsh. Because of that, bash may not find tools installed by mise. To check, use `mise exec --`. To check in a zsh environment, use `zsh -lc`.
