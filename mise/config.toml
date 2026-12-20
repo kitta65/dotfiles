@@ -18,3 +18,4 @@ run = "echo 'mise bootstrap finished!'"
 "~/.config/git/ignore" = { source = "git/ignore", mode = "symlink" }
 "~/.tmux.conf" = { source = ".tmux.conf", mode = "symlink" }
 "~/.config/nvim" = { source = "astronvim", mode = "symlink" }
+"~/.config/rstudio/rstudio-prefs.json" = { source = "rstudio/rstudio-prefs.json", mode = "symlink" }

@@ -61,7 +61,7 @@ alias rstudio='\
     -p 127.0.0.1:8787:8787 \
     -v $HOME/.renv:/renv \
     -v $(pwd):/home/rstudio/project \
-    -v $DOTFILES_DIR/rstudio-prefs.json:/home/rstudio/.config/rstudio/rstudio-prefs.json \
+    -v $HOME/rstudio/rstudio-prefs.json:/home/rstudio/.config/rstudio/rstudio-prefs.json \
     rocker/verse:4.1.2'
 
 # pure
