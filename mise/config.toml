@@ -10,6 +10,8 @@ zsh = true
 node = "26"
 tmux = "latest"
 neovim = "0.11.7"
+bat = "latest"
+eza = "latest"
 
 [tasks.bootstrap]
 run = "echo 'mise bootstrap finished!'"
@@ -19,3 +21,6 @@ run = "echo 'mise bootstrap finished!'"
 "~/.tmux.conf" = { source = ".tmux.conf", mode = "symlink" }
 "~/.config/nvim" = { source = "astronvim", mode = "symlink" }
 "~/.config/rstudio/rstudio-prefs.json" = { source = "rstudio/rstudio-prefs.json", mode = "symlink" }
+# The last `zshrc` in `~/.zshrc/zshrc` is an ID.
+# See https://mise.jdx.dev/dotfiles/edits.html
+"~/.zshrc/zshrc" = { line = 'source "$HOME/.config/mise/zshrc.zsh"' }

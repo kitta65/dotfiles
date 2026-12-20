@@ -9,11 +9,7 @@ bindkey '^]' forward-word # complete one word
 export WORDCHARS=${WORDCHARS/\//}
 
 # bat
-if [ -x "$(command -v batcat)" ]; then
-  alias cat='batcat'
-elif [ -x "$(command -v bat)" ]; then
-  alias cat='cat'
-fi
+alias cat='bat'
 
 # docker
 alias dc='docker container'
@@ -31,26 +27,13 @@ alias ka='kubectl apply'
 alias kd='kubectl describe'
 
 # eza
-if [ -x "$(command -v eza)" ]; then
-  export EXA_COLORS="da=1;35"
-  alias ll='eza --long --all'
-  alias tree='eza --tree'
-else
-  echo 'you can install eza. see https://github.com/eza-community/eza/blob/main/INSTALL.md' >&2
-  alias ll='ls -lha'
-fi
+export EXA_COLORS="da=1;35"
+alias ll='eza --long --all'
+alias tree='eza --tree'
 
 # nvim
-if [ -x "$(command -v nvim)" ]; then
-  export EDITOR=nvim
-  alias v='nvim'
-elif [ -x "$(command -v vim)" ]; then
-  export EDITOR=vim
-  alias v='vim'
-else
-  export EDITOR=vi
-  alias v='vi'
-fi
+export EDITOR=nvim
+alias v='nvim'
 
 # R
 alias rstudio='\
