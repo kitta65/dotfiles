@@ -25,20 +25,15 @@ jobs:
         run: |
           case "$(uname)" in
             Darwin)
-              if ! command -v gpg >/dev/null 2>&1; then
-                brew install gnupg
-              fi
+              brew install gnupg
               ;;
             Linux)
-              if ! command -v zsh >/dev/null 2>&1; then
-                sudo apt-get update
-                sudo apt-get install -y zsh
-              fi
+              sudo apt-get update
+              sudo apt-get install -y zsh
               ;;
           esac
       - name: Run init.zsh
         env:
-          # mise's neovim plugin calls the GitHub API. Unauthenticated requests
-          # from GitHub-hosted runners share IPs and can fail with HTTP 403.
-          MISE_GITHUB_TOKEN: ${{ github.token }}
+          # see https://mise.jdx.dev/dev-tools/github-tokens.html#ci-github-actions
+          GITHUB_TOKEN: ${{ github.token }}
         run: ./init.zsh
