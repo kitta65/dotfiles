@@ -67,9 +67,7 @@ source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # other
 alias yyyymmdd='date "+%Y%m%d"'
-if [ -x "$(command -v colordiff)" ]; then
-  alias diff='colordiff'
-fi
+alias diff='colordiff'
 
 # mise
 source <(mise completion zsh)

@@ -5,6 +5,7 @@ zsh = true
 # required for neovim to work in WSL
 # see https://askubuntu.com/questions/1486871/how-can-i-copy-and-paste-outside-of-neovim
 "apt:xclip" = "latest"
+colordiff = "latest"
 
 [tools]
 node = "26"
