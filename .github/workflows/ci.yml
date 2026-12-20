@@ -37,4 +37,8 @@ jobs:
               ;;
           esac
       - name: Run init.zsh
+        env:
+          # mise's neovim plugin calls the GitHub API. Unauthenticated requests
+          # from GitHub-hosted runners share IPs and can fail with HTTP 403.
+          MISE_GITHUB_TOKEN: ${{ github.token }}
         run: ./init.zsh
