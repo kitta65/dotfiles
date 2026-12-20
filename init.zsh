@@ -2,19 +2,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-dotfile_comment='# Added by dotfiles/init.zsh'
-
-function initialize_file() {
-  touch "$1" # create file if not exists
-
-  if [[ "$(uname)" == Darwin ]]; then
-    # BSD sed requires the backup suffix as a separate argument.
-    sed -i '' "\%${dotfile_comment}%d" "$1"
-  else
-    sed -i "\%${dotfile_comment}%d" "$1"
-  fi
-}
-
 # ----- mise -----
 # install (if not exists)
 if command -v mise >/dev/null 2>&1; then
@@ -36,12 +23,6 @@ ln -s "$(pwd)/mise" "$HOME/.config/mise"
 
 # bootstrap
 "$mise_bin" bootstrap --yes
-
-# ----- zsh -----
-initialize_file "$HOME/.zshrc"
-# NOTE: since these lines include command expansions, it was difficult to declare them in mise/config.toml
-echo "source $(pwd)/zshrc.zsh ${dotfile_comment}" >> "$HOME/.zshrc"
-echo "export DOTFILES_DIR=$(pwd) ${dotfile_comment}" >> "$HOME/.zshrc"
 
 # ----- vscode -----
 git submodule update --init

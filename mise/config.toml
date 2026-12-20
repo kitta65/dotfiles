@@ -5,11 +5,14 @@ zsh = true
 # required for neovim to work in WSL
 # see https://askubuntu.com/questions/1486871/how-can-i-copy-and-paste-outside-of-neovim
 "apt:xclip" = "latest"
+colordiff = "latest"
 
 [tools]
 node = "26"
 tmux = "latest"
 neovim = "0.11.7"
+bat = "latest"
+eza = "latest"
 
 [tasks.bootstrap]
 run = "echo 'mise bootstrap finished!'"
@@ -18,3 +21,7 @@ run = "echo 'mise bootstrap finished!'"
 "~/.config/git/ignore" = { source = "git/ignore", mode = "symlink" }
 "~/.tmux.conf" = { source = ".tmux.conf", mode = "symlink" }
 "~/.config/nvim" = { source = "astronvim", mode = "symlink" }
+"~/.config/rstudio/rstudio-prefs.json" = { source = "rstudio/rstudio-prefs.json", mode = "symlink" }
+# The last `zshrc` in `~/.zshrc/zshrc` is an ID.
+# See https://mise.jdx.dev/dotfiles/edits.html
+"~/.zshrc/zshrc" = { line = 'source "$HOME/.config/mise/zshrc.zsh"' }
