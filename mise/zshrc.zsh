@@ -9,10 +9,29 @@ bindkey '^]' forward-word # complete one word
 # https://stackoverflow.com/questions/444951/zsh-stop-backward-kill-word-on-directory-delimiter/11200998#11200998
 export WORDCHARS=${WORDCHARS/\//}
 
+# Pin a git plugin to a reviewed commit, including already-cloned directories.
+_ensure_pinned_plugin() {
+  local dir="$1"
+  local url="$2"
+  local commit="$3"
+  if [[ ! -d "$dir/.git" ]]; then
+    git clone "$url" "$dir" || {
+      rm -rf "$dir"
+      return 1
+    }
+  fi
+  if [[ "$(git -C "$dir" rev-parse HEAD)" != "$commit" ]]; then
+    git -C "$dir" checkout --detach "$commit" ||
+      git -C "$dir" fetch origin "$commit" &&
+      git -C "$dir" checkout --detach "$commit" || {
+        rm -rf "$dir"
+        return 1
+      }
+  fi
+}
+
 # pure
-if ! [[ -d ~/.zsh/pure ]]; then
-  git clone https://github.com/sindresorhus/pure.git "$HOME/.zsh/pure"
-fi
+_ensure_pinned_plugin "$HOME/.zsh/pure" https://github.com/sindresorhus/pure.git d88d3653f578f8223b6ab28ce23b90440af87a88 # v1.28.5
 fpath+=("$HOME/.zsh/pure")
 autoload -U promptinit
 promptinit
@@ -22,9 +41,7 @@ zstyle :prompt:pure:path color cyan
 zstyle :prompt:pure:prompt:success color green
 
 # zsh-autosuggestions
-if ! [[ -d ~/.zsh/zsh-autosuggestions ]]; then
-  git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
-fi
+_ensure_pinned_plugin "$HOME/.zsh/zsh-autosuggestions" https://github.com/zsh-users/zsh-autosuggestions.git e52ee8ca55bcc56a17c828767a3f98f22a68d4eb # v0.7.1
 source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # ----- bat -----
@@ -64,7 +81,7 @@ alias rstudio='\
     -v $HOME/.renv:/renv \
     -v $(pwd):/home/rstudio/project \
     -v $HOME/.config/rstudio/rstudio-prefs.json:/home/rstudio/.config/rstudio/rstudio-prefs.json \
-    rocker/verse:4.1.2'
+    rocker/verse:4.1.2@sha256:03a33743835136a4e4ee3a3e3af1624dd4a18f8850376bf6b6415515e0a7abef'
 
 # ----- mise -----
 source <(mise completion zsh)
