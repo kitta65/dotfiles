@@ -7,6 +7,9 @@ zsh = true
 "apt:xclip" = "latest"
 colordiff = "latest"
 
+[settings]
+minimum_release_age = "24h"
+
 [tools]
 node = "26"
 tmux = "latest"
