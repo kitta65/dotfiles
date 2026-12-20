@@ -1,3 +1,4 @@
+# ----- zsh -----
 # Yor .zshrc should contain recommended settings.
 # If not, this command is useful.
 # autoload -U zsh-newuser-install; zsh-newuser-install -f
@@ -7,45 +8,6 @@ bindkey '^]' forward-word # complete one word
 
 # https://stackoverflow.com/questions/444951/zsh-stop-backward-kill-word-on-directory-delimiter/11200998#11200998
 export WORDCHARS=${WORDCHARS/\//}
-
-# bat
-alias cat='bat'
-
-# docker
-alias dc='docker container'
-alias di='docker image'
-alias dn='docker network'
-
-if [ -x "$(command -v docker-compose)" ]; then
-  alias d-c="docker-compose"
-else
-  alias d-c='docker compose'
-fi
-
-alias kg='kubectl get'
-alias ka='kubectl apply'
-alias kd='kubectl describe'
-
-# eza
-export EXA_COLORS="da=1;35"
-alias ll='eza --long --all'
-alias tree='eza --tree'
-
-# nvim
-export EDITOR=nvim
-alias v='nvim'
-
-# R
-alias rstudio='\
-  docker container run \
-    --rm \
-    -e DISABLE_AUTH=true \
-    -e RENV_PATHS_CACHE=/renv \
-    -p 127.0.0.1:8787:8787 \
-    -v $HOME/.renv:/renv \
-    -v $(pwd):/home/rstudio/project \
-    -v $HOME/rstudio/rstudio-prefs.json:/home/rstudio/.config/rstudio/rstudio-prefs.json \
-    rocker/verse:4.1.2'
 
 # pure
 if ! [[ -d ~/.zsh/pure ]]; then
@@ -65,9 +27,50 @@ if ! [[ -d ~/.zsh/zsh-autosuggestions ]]; then
 fi
 source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
-# other
-alias yyyymmdd='date "+%Y%m%d"'
+# ----- bat -----
+alias cat='bat'
+
+# ----- docker -----
+alias dc='docker container'
+alias di='docker image'
+alias dn='docker network'
+
+if [ -x "$(command -v docker-compose)" ]; then
+  alias d-c="docker-compose"
+else
+  alias d-c='docker compose'
+fi
+
+alias kg='kubectl get'
+alias ka='kubectl apply'
+alias kd='kubectl describe'
+
+# ----- eza -----
+export EXA_COLORS="da=1;35"
+alias ll='eza --long --all'
+alias tree='eza --tree'
+
+# ----- nvim -----
+export EDITOR=nvim
+alias v='nvim'
+
+# ----- R -----
+alias rstudio='\
+  docker container run \
+    --rm \
+    -e DISABLE_AUTH=true \
+    -e RENV_PATHS_CACHE=/renv \
+    -p 127.0.0.1:8787:8787 \
+    -v $HOME/.renv:/renv \
+    -v $(pwd):/home/rstudio/project \
+    -v $HOME/rstudio/rstudio-prefs.json:/home/rstudio/.config/rstudio/rstudio-prefs.json \
+    rocker/verse:4.1.2'
+
+# ----- mise -----
+source <(mise completion zsh)
+
+# ----- colordiff -----
 alias diff='colordiff'
 
-# mise
-source <(mise completion zsh)
+# ----- other -----
+alias yyyymmdd='date "+%Y%m%d"'
