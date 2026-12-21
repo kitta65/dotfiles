@@ -17,8 +17,36 @@ neovim = "0.11.7"
 bat = "latest"
 eza = "latest"
 
+[tasks.init-wsl]
+dir = "{{ env.HOME }}/.config/mise"
+skip_if = '[ -z "${WSL_DISTRO_NAME:-}" ]'
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+# see https://superuser.com/questions/1271205/how-to-get-the-host-user-home-directory-in-wsl-bash
+win_home="$(wslpath "$(wslvar USERPROFILE)")"
+
+# allow passwordless sudo
+# use the numeric uid instead of the user name to avoid special characters
+uid="$(id -u)"
+tmp="$(mktemp)"
+echo "#${uid} ALL=(ALL) NOPASSWD:ALL" > "$tmp"
+# validate the syntax before installing
+sudo visudo -cf "$tmp"
+sudo install -m 0440 -o root -g root "$tmp" "/etc/sudoers.d/nopasswd-${uid}"
+rm -f "$tmp"
+
+# copy configs
+sudo cp wsl/wsl.conf /etc/wsl.conf
+cp wsl/.wslconfig "$win_home/.wslconfig"
+
+# other
+rm -rf  "$HOME/Downloads"
+ln -s "$win_home/Downloads" "$HOME/Downloads"
+'''
+
 [tasks.bootstrap]
-run = "echo 'mise bootstrap finished!'"
+depends = ["init-wsl"]
 
 [dotfiles]
 # See https://mise.jdx.dev/bootstrap/shell.html#put-mise-on-path-first

@@ -36,18 +36,3 @@ fi
 # ----- Neovim -----
 rm -rf ./mise/astronvim/snippets/snippets
 ln -s ../../../vscode/snippets ./mise/astronvim/snippets/snippets
-
-# ----- wsl -----
-if [[ -v WSL_DISTRO_NAME ]]; then
-  if [[ -w /etc/wsl.conf ]]; then
-    cp "$(pwd)/wsl/wsl.conf" /etc/wsl.conf
-  else
-    echo "Skip replacing /etc/wsl.conf because you do not have write permission."
-  fi
-
-  # See https://superuser.com/questions/1271205/how-to-get-the-host-user-home-directory-in-wsl-bash
-  win_home="$(wslpath "$(wslvar USERPROFILE)")"
-  cp "$(pwd)/wsl/.wslconfig" "$win_home/.wslconfig"
-  rm -rf  "$HOME/downloads"
-  ln -s "$win_home/Downloads" "$HOME/downloads"
-fi
