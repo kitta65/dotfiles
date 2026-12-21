@@ -21,6 +21,8 @@ eza = "latest"
 run = "echo 'mise bootstrap finished!'"
 
 [dotfiles]
+# See https://mise.jdx.dev/bootstrap/shell.html#put-mise-on-path-first
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 "~/.config/git/ignore" = { source = "git/ignore", mode = "symlink" }
 "~/.tmux.conf" = { source = ".tmux.conf", mode = "symlink" }
 "~/.config/nvim" = { source = "astronvim", mode = "symlink" }
