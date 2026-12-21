@@ -5,6 +5,7 @@ My precious dotfiles.
 ## Prerequisites
 
 - zsh
+- gpg
 
 ## Initial setup
 
